@@ -1,0 +1,97 @@
+<html lang="fa">
+    <head>
+        <meta charset='UTF_8'>
+        <title>Daily Expenses</title>
+        <style>
+            body {
+                font-family: Arial;
+                background: white;
+                padding: 20px;
+            }
+
+            h1 {color: black;}
+            form {background: white;
+            padding: 10px;
+        border-radius: 5px;}
+        input , select {
+            padding: 5px;
+            margin: 5px;
+        }
+
+        table {
+            background: palevioletred;
+            width: 100%;
+            
+        }
+       
+
+        th, td {
+            padding: 8px;
+            border: 1px;
+            text-align: center;
+
+        }
+        th {background: rgb(245, 176, 199);
+        }
+        .state {
+            background: rgb(99, 99, 255);
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        </style>
+    </head>
+    <body>
+        <h1>Daily Expenses</h1>
+
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="title" placeholder="Title" required>
+            <input type="number" name="amount" step="0.01" placeholder="Amount" required>
+            <select name="category">
+            <option value="ford" >Food</option>
+
+            <option value="transport">Transport</option>
+
+            <option value="shopping">Shopping</option>
+            <option value="other">Othre</option>
+            </select>
+            <input type="date" name="date" required>
+            <button type="submit">Add</button>
+
+            
+        </form>
+
+        {% if state %}
+
+        <div class="state">
+            <h2>Statistics</h2>
+            <p>Total:{{state.total}}</p>
+            <p>Avarage:{{state.mean}}</p>
+            <p>Max:{{state.max}}</p>
+            <p>Min:{{state.min}}</p>
+
+        </div>
+        {% endif %}
+
+        <h2>All Expenses</h2>
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Amount</th>
+                <th>Categort</th>
+                <th>date</th>
+
+            </tr>
+            {% for e in expenses %}
+            <tr>
+                <td>{{e.title}}</td>
+                <td>{{e.amount}}</td>
+                <td>{{e.category}}</td>
+                <td>{{e.date}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </body>
+</html>
